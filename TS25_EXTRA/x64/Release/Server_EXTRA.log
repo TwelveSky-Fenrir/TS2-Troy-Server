@@ -1,0 +1,14 @@
+﻿  Pch.cpp
+  cts_mysql.cpp
+  TimeLog.cpp
+  S02_MyServer.cpp
+  S03_MyUser.cpp
+  S04_MyWork01.cpp
+  S04_MyWork02.cpp
+  S05_MyTransfer.cpp
+  S07_MyGame01.cpp
+  S08_MyDB.cpp
+  S01_Extra.cpp
+C:\Program Files\Microsoft Visual Studio\2022\Community\MSBuild\Microsoft\VC\v160\Microsoft.CppBuild.targets(1363,5): warning MSB8012: TargetPath(D:\Sifu\P01_Common\Server\x64\Release\ts25extra.exe), Linker OutputFile özellik değeriyle (D:\Sifu\P01_Common\Server\_re\ts25extra.exe) eşleşmiyor. Bu, projenin yanlış oluşturulmasına neden olabilir. Bunu düzeltmek için, $(OutDir), $(TargetName) ve $(TargetExt) özellik değerlerinin %(Link.OutputFile) içinde belirtilen değerle eşleştiğinden emin olun.
+CrashCoreDumper_x64.lib(Coredump.obj) : warning LNK4099: PDB 'CrashCoreDumper.pdb', 'CrashCoreDumper_x64.lib(Coredump.obj)' ile veya 'D:\Sifu\P01_Common\Server\x64\Release\CrashCoreDumper.pdb' üzerinde bulunamadı; nesne, hata ayıklama bilgileri yokmuş gibi bağlanıyor
+  Server_EXTRA.vcxproj -> D:\Sifu\P01_Common\Server\x64\Release\ts25extra.exe

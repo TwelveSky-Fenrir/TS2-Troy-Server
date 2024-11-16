@@ -1,0 +1,22 @@
+﻿C:\Program Files (x86)\Microsoft Visual Studio\2019\Professional\MSBuild\Microsoft\VC\v160\Microsoft.CppBuild.targets(519,5): warning MSB8028: The intermediate directory (Debug\) contains files shared from another project (TS25_GAMELOG.vcxproj).  This can lead to incorrect clean and rebuild behavior.
+  mysql_util.cpp
+  XLog.cpp
+D:\TwelveSky2 WorkSpace\TwelveSky2Sources\mayngamessrc\Util\XLog.cpp(249,7): warning C4101: 'm_szBuffer': unreferenced local variable
+  MainAPP.cpp
+D:\TwelveSky2 WorkSpace\TwelveSky2Sources\mayngamessrc\TS25_GAMELOG\Include\MainAPP.h(33,1): warning C4005: 'WM_USER': macro redefinition
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.19041.0\um\winuser.h(2545): message : see previous definition of 'WM_USER'
+  MySERVER.cpp
+D:\TwelveSky2 WorkSpace\TwelveSky2Sources\mayngamessrc\TS25_GAMELOG\Include\MainAPP.h(33,1): warning C4005: 'WM_USER': macro redefinition
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.19041.0\um\winuser.h(2545): message : see previous definition of 'WM_USER'
+D:\TwelveSky2 WorkSpace\TwelveSky2Sources\mayngamessrc\TS25_GAMELOG\Source\MySERVER.cpp(19,6): warning C4101: 'index01': unreferenced local variable
+  Generating Code...
+C:\Program Files (x86)\Microsoft Visual Studio\2019\Professional\MSBuild\Microsoft\VC\v160\Microsoft.CppBuild.targets(1369,5): warning MSB8012: TargetPath(D:\TwelveSky2 WorkSpace\TwelveSky2Sources\mayngamessrc\Debug\TS2_GAMELOG.exe) does not match the Linker's OutputFile property value (D:\TwelveSky2 WorkSpace\TwelveSky2Sources\mayngamessrc\_re\TS2_GAMELOG.exe). This may cause your project to build incorrectly. To correct this, please make sure that $(OutDir), $(TargetName) and $(TargetExt) property values match the value specified in %(Link.OutputFile).
+  Microsoft (R) Incremental Linker Version 14.28.29912.0
+  Copyright (C) Microsoft Corporation.  All rights reserved.
+  "/OUT:D:\TwelveSky2 WorkSpace\TwelveSky2Sources\mayngamessrc\/_re/TS2_GAMELOG.exe" /INCREMENTAL:NO "..\Util\pthreads\Pre-built.2\lib\x86\pthreadVC2.lib" ..\Util\libmysql.lib kernel32.lib user32.lib gdi32.lib winspool.lib comdlg32.lib advapi32.lib shell32.lib ole32.lib oleaut32.lib uuid.lib odbc32.lib odbccp32.lib /MANIFEST:NO "/PDB:D:\TwelveSky2 WorkSpace\TwelveSky2Sources\mayngamessrc\Debug\TS2_GAMELOG.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /DYNAMICBASE /NXCOMPAT "/IMPLIB:D:\TwelveSky2 WorkSpace\TwelveSky2Sources\mayngamessrc\Debug\TS2_GAMELOG.lib" /MACHINE:X86 Debug\TS25_GAMELOG.res 
+  Debug\mysql_util.obj 
+  Debug\XLog.obj 
+  Debug\MainAPP.obj 
+  Debug\MySERVER.obj 
+mysql_util.obj : warning LNK4075: ignoring '/EDITANDCONTINUE' due to '/OPT:ICF' specification
+  TS25_GAMELOG.vcxproj -> D:\TwelveSky2 WorkSpace\TwelveSky2Sources\mayngamessrc\Debug\TS2_GAMELOG.exe

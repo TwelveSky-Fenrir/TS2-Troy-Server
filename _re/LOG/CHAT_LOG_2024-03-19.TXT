@@ -1,0 +1,2 @@
+[13:49:30] ![803]<CL_CHAT_LOG>Username:(testes) - Character Name: (testes) - Message: (only right click works on it?), Type:(W_GENERAL_CHAT_SEND) Zone: [1]
+

@@ -1,0 +1,586 @@
+BOOL AVATAR_OBJECTCheckIfSpeedHack(int tUserIndex, ATTACK_FOR_PROTOCOL tAttackInfo)
+{
+	 TRUE = speed hack
+	 False = not speed hack
+	 Round to low for better accuracy
+
+	switch (mAVATAR_OBJECT[tUserIndex].GetWeaponType())
+	{
+	case 13  Sword
+		switch (tAttackInfo-mAttackActionValue2)
+		{
+		case 10  Normal AOE
+			if ((GetTickCount() - mUSER[tUserIndex].mTickForAttackSpeed)  650)
+			{
+				return TRUE; 
+			}
+			break;
+		case 121  9th
+			if ((GetTickCount() - mUSER[tUserIndex].mTickForAttackSpeed)  400)
+			{
+				return TRUE; 
+			}
+			break;
+		case 85  6th
+			if ((GetTickCount() - mUSER[tUserIndex].mTickForAttackSpeed)  420)
+			{
+				return TRUE; 
+			}
+			break;
+		case 86  7th
+			if (mUSER[tUserIndex].mNowAttackPacketNum == 1)
+			{
+				if ((GetTickCount() - mUSER[tUserIndex].mTickForAttackSpeed)  210)
+				{
+					return TRUE;
+				}
+			}
+			if (mUSER[tUserIndex].mNowAttackPacketNum == 2)
+			{
+				if ((GetTickCount() - mUSER[tUserIndex].mTickForAttackSpeed)  680)
+				{
+					return TRUE;
+				}
+			}
+			if (mUSER[tUserIndex].mNowAttackPacketNum == 3)
+			{
+				if ((GetTickCount() - mUSER[tUserIndex].mTickForAttackSpeed)  1420)
+				{
+					return TRUE;
+				}
+			}
+			break;
+		case 122  10th
+			if (mUSER[tUserIndex].mNowAttackPacketNum == 1)
+			{
+				if ((GetTickCount() - mUSER[tUserIndex].mTickForAttackSpeed)  150)
+				{
+					return TRUE;
+				}
+			}
+			if (mUSER[tUserIndex].mNowAttackPacketNum == 2)
+			{
+				if ((GetTickCount() - mUSER[tUserIndex].mTickForAttackSpeed)  710)
+				{
+					return TRUE;
+				}
+			}
+			if (mUSER[tUserIndex].mNowAttackPacketNum == 3)
+			{
+				if ((GetTickCount() - mUSER[tUserIndex].mTickForAttackSpeed)  1120)
+				{
+					return TRUE;
+				}
+			}
+			break;
+		}
+		break;
+	case 14 Blade
+		switch (tAttackInfo-mAttackActionValue2)
+		{
+		case 14 Normal AOE  650 normal max +8 buff minus 30ms
+			if ((GetTickCount() - mUSER[tUserIndex].mTickForAttackSpeed)  (625 - ( 625  (mUTIL.ReturnRFValue(mUSER[tUserIndex].mAvatarInfo.aEquip[3][2])  0.005))))
+			{
+				return TRUE;
+			}
+			break;
+		case 123 9th
+			if ((GetTickCount() - mUSER[tUserIndex].mTickForAttackSpeed)  (450 - (450  (mUTIL.ReturnRFValue(mUSER[tUserIndex].mAvatarInfo.aEquip[3][2])  0.005))))
+			{
+				return TRUE;
+			}
+			break;
+		case 87 6th
+			if ((GetTickCount() - mUSER[tUserIndex].mTickForAttackSpeed)  530)
+			{
+				return TRUE;
+			}
+			break;
+		case 88  7th
+			if (mUSER[tUserIndex].mNowAttackPacketNum == 1)
+			{
+				if ((GetTickCount() - mUSER[tUserIndex].mTickForAttackSpeed)  680)
+				{
+					return TRUE;
+				}
+			}
+			if (mUSER[tUserIndex].mNowAttackPacketNum == 2)
+			{
+				if ((GetTickCount() - mUSER[tUserIndex].mTickForAttackSpeed)  920)
+				{
+					return TRUE;
+				}
+			}
+			if (mUSER[tUserIndex].mNowAttackPacketNum == 3)
+			{
+				if ((GetTickCount() - mUSER[tUserIndex].mTickForAttackSpeed)  1390)
+				{
+					return TRUE;
+				}
+			}
+			break;
+		case 124  10th
+			if (mUSER[tUserIndex].mNowAttackPacketNum == 1)
+			{
+				if ((GetTickCount() - mUSER[tUserIndex].mTickForAttackSpeed)  (620 - (620  (mUTIL.ReturnRFValue(mUSER[tUserIndex].mAvatarInfo.aEquip[3][2])  0.005))))
+				{
+					return TRUE;
+				}
+			}
+			if (mUSER[tUserIndex].mNowAttackPacketNum == 2)
+			{
+				if ((GetTickCount() - mUSER[tUserIndex].mTickForAttackSpeed)  (820 - (820  (mUTIL.ReturnRFValue(mUSER[tUserIndex].mAvatarInfo.aEquip[3][2])  0.005))))
+				{
+					return TRUE;
+				}
+			}
+			if (mUSER[tUserIndex].mNowAttackPacketNum == 3)
+			{
+				if ((GetTickCount() - mUSER[tUserIndex].mTickForAttackSpeed)  (1150 - (1150  (mUTIL.ReturnRFValue(mUSER[tUserIndex].mAvatarInfo.aEquip[3][2])  0.005))))
+				{
+					return TRUE;
+				}
+			}
+			break;
+		}
+		break;
+	case 15 Marble
+		switch (tAttackInfo-mAttackActionValue2)
+		{
+		case 18 Normal AOE
+			if ((GetTickCount() - mUSER[tUserIndex].mTickForAttackSpeed)  530)
+			{
+				return TRUE;
+			}
+			break;
+		case 125 9th
+			if ((GetTickCount() - mUSER[tUserIndex].mTickForAttackSpeed)  390)
+			{
+				return TRUE;
+			}
+			break;
+		case 89 6th
+			if ((GetTickCount() - mUSER[tUserIndex].mTickForAttackSpeed)  590)
+			{
+				return TRUE;
+			}
+			break;
+		case 126  10th
+			if (mUSER[tUserIndex].mNowAttackPacketNum == 1)
+			{
+				if ((GetTickCount() - mUSER[tUserIndex].mTickForAttackSpeed)  480)
+				{
+					return TRUE;
+				}
+			}
+			if (mUSER[tUserIndex].mNowAttackPacketNum == 2)
+			{
+				if ((GetTickCount() - mUSER[tUserIndex].mTickForAttackSpeed)  710)
+				{
+					return TRUE;
+				}
+			}
+			if (mUSER[tUserIndex].mNowAttackPacketNum == 3)
+			{
+				if ((GetTickCount() - mUSER[tUserIndex].mTickForAttackSpeed)  980)
+				{
+					return TRUE;
+				}
+			}
+			break;
+		}
+		break;
+	case 16 Katana
+		switch (tAttackInfo-mAttackActionValue2)
+		{
+		case 29 Normal AOE
+			if ((GetTickCount() - mUSER[tUserIndex].mTickForAttackSpeed)  650)
+			{
+				return TRUE;
+			}
+			break;
+		case 127 9th
+			if ((GetTickCount() - mUSER[tUserIndex].mTickForAttackSpeed)  450)
+			{
+				return TRUE;
+			}
+			break;
+		case 91 6th
+			if ((GetTickCount() - mUSER[tUserIndex].mTickForAttackSpeed)  530)
+			{
+				return TRUE;
+			}
+			break;
+		case 92 7th
+			if (mUSER[tUserIndex].mNowAttackPacketNum == 1)
+			{
+				if ((GetTickCount() - mUSER[tUserIndex].mTickForAttackSpeed)  290)
+				{
+					return TRUE;
+				}
+			}
+			if (mUSER[tUserIndex].mNowAttackPacketNum == 2)
+			{
+				if ((GetTickCount() - mUSER[tUserIndex].mTickForAttackSpeed)  680)
+				{
+					return TRUE;
+				}
+			}
+			if (mUSER[tUserIndex].mNowAttackPacketNum == 3)
+			{
+				if ((GetTickCount() - mUSER[tUserIndex].mTickForAttackSpeed)  1350)
+				{
+					return TRUE;
+				}
+			}
+			break;
+		case 128 10th
+			if (mUSER[tUserIndex].mNowAttackPacketNum == 1)
+			{
+				if ((GetTickCount() - mUSER[tUserIndex].mTickForAttackSpeed)  260)
+				{
+					return TRUE;
+				}
+			}
+			if (mUSER[tUserIndex].mNowAttackPacketNum == 2)
+			{
+				if ((GetTickCount() - mUSER[tUserIndex].mTickForAttackSpeed)  500)
+				{
+					return TRUE;
+				}
+			}
+			if (mUSER[tUserIndex].mNowAttackPacketNum == 3)
+			{
+				if ((GetTickCount() - mUSER[tUserIndex].mTickForAttackSpeed)  1180)
+				{
+					return TRUE;
+				}
+			}
+			break;
+		}
+		break;
+	case 17 Double Blades
+		switch (tAttackInfo-mAttackActionValue2)
+		{
+		case 33 Normal AOE
+			if ((GetTickCount() - mUSER[tUserIndex].mTickForAttackSpeed)  650)
+			{
+				return TRUE;
+			}
+			break;
+		case 129 9th
+			if ((GetTickCount() - mUSER[tUserIndex].mTickForAttackSpeed)  420)
+			{
+				return TRUE;
+			}
+			break;
+		case 93 6th
+			if ((GetTickCount() - mUSER[tUserIndex].mTickForAttackSpeed)  420)
+			{
+				return TRUE;
+			}
+			break;
+		case 92 7th
+			if (mUSER[tUserIndex].mNowAttackPacketNum == 1)
+			{
+				if ((GetTickCount() - mUSER[tUserIndex].mTickForAttackSpeed)  320)
+				{
+					return TRUE;
+				}
+			}
+			if (mUSER[tUserIndex].mNowAttackPacketNum == 2)
+			{
+				if ((GetTickCount() - mUSER[tUserIndex].mTickForAttackSpeed)  950)
+				{
+					return TRUE;
+				}
+			}
+			if (mUSER[tUserIndex].mNowAttackPacketNum == 3)
+			{
+				if ((GetTickCount() - mUSER[tUserIndex].mTickForAttackSpeed)  1280)
+				{
+					return TRUE;
+				}
+			}
+			break;
+		case 130 10th
+			if (mUSER[tUserIndex].mNowAttackPacketNum == 1)
+			{
+				if ((GetTickCount() - mUSER[tUserIndex].mTickForAttackSpeed)  260)
+				{
+					return TRUE;
+				}
+			}
+			if (mUSER[tUserIndex].mNowAttackPacketNum == 2)
+			{
+				if ((GetTickCount() - mUSER[tUserIndex].mTickForAttackSpeed)  530)
+				{
+					return TRUE;
+				}
+			}
+			if (mUSER[tUserIndex].mNowAttackPacketNum == 3)
+			{
+				if ((GetTickCount() - mUSER[tUserIndex].mTickForAttackSpeed)  1060)
+				{
+					return TRUE;
+				}
+			}
+			break;
+		}
+		break;
+	case 18 Lute
+		switch (tAttackInfo-mAttackActionValue2)
+		{
+		case 37 Normal AOE
+			if ((GetTickCount() - mUSER[tUserIndex].mTickForAttackSpeed)  530)
+			{
+				return TRUE;
+			}
+			break;
+		case 131 9th
+			if ((GetTickCount() - mUSER[tUserIndex].mTickForAttackSpeed)  390)
+			{
+				return TRUE;
+			}
+			break;
+		case 95 6th
+			if ((GetTickCount() - mUSER[tUserIndex].mTickForAttackSpeed)  560)
+			{
+				return TRUE;
+			}
+			break;
+		case 92 7th
+			if (mUSER[tUserIndex].mNowAttackPacketNum == 1)
+			{
+				if ((GetTickCount() - mUSER[tUserIndex].mTickForAttackSpeed)  320)
+				{
+					return TRUE;
+				}
+			}
+			if (mUSER[tUserIndex].mNowAttackPacketNum == 2)
+			{
+				if ((GetTickCount() - mUSER[tUserIndex].mTickForAttackSpeed)  950)
+				{
+					return TRUE;
+				}
+			}
+			if (mUSER[tUserIndex].mNowAttackPacketNum == 3)
+			{
+				if ((GetTickCount() - mUSER[tUserIndex].mTickForAttackSpeed)  1280)
+				{
+					return TRUE;
+				}
+			}
+			break;
+		case 132 10th
+			if (mUSER[tUserIndex].mNowAttackPacketNum == 1)
+			{
+				if ((GetTickCount() - mUSER[tUserIndex].mTickForAttackSpeed)  560)
+				{
+					return TRUE;
+				}
+			}
+			if (mUSER[tUserIndex].mNowAttackPacketNum == 2)
+			{
+				if ((GetTickCount() - mUSER[tUserIndex].mTickForAttackSpeed)  760)
+				{
+					return TRUE;
+				}
+			}
+			if (mUSER[tUserIndex].mNowAttackPacketNum == 3)
+			{
+				if ((GetTickCount() - mUSER[tUserIndex].mTickForAttackSpeed)  950)
+				{
+					return TRUE;
+				}
+			}
+			break;
+		}
+		break;
+	case 19  Light Blade
+		switch (tAttackInfo-mAttackActionValue2)
+		{
+		case 48 Normal AOE
+			if ((GetTickCount() - mUSER[tUserIndex].mTickForAttackSpeed)  650)
+			{
+				return TRUE;
+			}
+			break;
+		case 133 9th
+			if ((GetTickCount() - mUSER[tUserIndex].mTickForAttackSpeed)  420)
+			{
+				return TRUE;
+			}
+			break;
+		case 97 6th
+			if ((GetTickCount() - mUSER[tUserIndex].mTickForAttackSpeed)  420)
+			{
+				return TRUE;
+			}
+			break;
+		case 134 10th
+			if (mUSER[tUserIndex].mNowAttackPacketNum == 1)
+			{
+				if ((GetTickCount() - mUSER[tUserIndex].mTickForAttackSpeed)  150)
+				{
+					return TRUE;
+				}
+			}
+			if (mUSER[tUserIndex].mNowAttackPacketNum == 2)
+			{
+				if ((GetTickCount() - mUSER[tUserIndex].mTickForAttackSpeed)  590)
+				{
+					return TRUE;
+				}
+			}
+			if (mUSER[tUserIndex].mNowAttackPacketNum == 3)
+			{
+				if ((GetTickCount() - mUSER[tUserIndex].mTickForAttackSpeed)  1090)
+				{
+					return TRUE;
+				}
+			}
+			break;
+		case 98 7th
+			if (mUSER[tUserIndex].mNowAttackPacketNum == 1)
+			{
+				if ((GetTickCount() - mUSER[tUserIndex].mTickForAttackSpeed)  390)
+				{
+					return TRUE;
+				}
+			}
+			if (mUSER[tUserIndex].mNowAttackPacketNum == 2)
+			{
+				if ((GetTickCount() - mUSER[tUserIndex].mTickForAttackSpeed)  920)
+				{
+					return TRUE;
+				}
+			}
+			if (mUSER[tUserIndex].mNowAttackPacketNum == 3)
+			{
+				if ((GetTickCount() - mUSER[tUserIndex].mTickForAttackSpeed)  1290)
+				{
+					return TRUE;
+				}
+			}
+			break;
+		}
+		break;
+	case 20  Long Spear
+		switch (tAttackInfo-mAttackActionValue2)
+		{
+		case 52 Normal AOE
+			if ((GetTickCount() - mUSER[tUserIndex].mTickForAttackSpeed)  650)
+			{
+				return TRUE;
+			}
+			break;
+		case 135 9th
+			if ((GetTickCount() - mUSER[tUserIndex].mTickForAttackSpeed)  460)
+			{
+				return TRUE;
+			}
+			break;
+		case 99 6th
+			if ((GetTickCount() - mUSER[tUserIndex].mTickForAttackSpeed)  530)
+			{
+				return TRUE;
+			}
+			break;
+		case 136 10th
+			if (mUSER[tUserIndex].mNowAttackPacketNum == 1)
+			{
+				if ((GetTickCount() - mUSER[tUserIndex].mTickForAttackSpeed)  200)
+				{
+					return TRUE;
+				}
+			}
+			if (mUSER[tUserIndex].mNowAttackPacketNum == 2)
+			{
+				if ((GetTickCount() - mUSER[tUserIndex].mTickForAttackSpeed)  730)
+				{
+					return TRUE;
+				}
+			}
+			if (mUSER[tUserIndex].mNowAttackPacketNum == 3)
+			{
+				if ((GetTickCount() - mUSER[tUserIndex].mTickForAttackSpeed)  1260)
+				{
+					return TRUE;
+				}
+			}
+			break;
+		case 100 7th
+			if (mUSER[tUserIndex].mNowAttackPacketNum == 1)
+			{
+				if ((GetTickCount() - mUSER[tUserIndex].mTickForAttackSpeed)  350)
+				{
+					return TRUE;
+				}
+			}
+			if (mUSER[tUserIndex].mNowAttackPacketNum == 2)
+			{
+				if ((GetTickCount() - mUSER[tUserIndex].mTickForAttackSpeed)  670)
+				{
+					return TRUE;
+				}
+			}
+			if (mUSER[tUserIndex].mNowAttackPacketNum == 3)
+			{
+				if ((GetTickCount() - mUSER[tUserIndex].mTickForAttackSpeed)  1510)
+				{
+					return TRUE;
+				}
+			}
+			break;
+		}
+		break;
+	case 21  Scepter
+		switch (tAttackInfo-mAttackActionValue2)
+		{
+		case 56 Normal AOE
+			if ((GetTickCount() - mUSER[tUserIndex].mTickForAttackSpeed)  530)
+			{
+				return TRUE;
+			}
+			break;
+		case 137 9th
+			if ((GetTickCount() - mUSER[tUserIndex].mTickForAttackSpeed)  390)
+			{
+				return TRUE;
+			}
+			break;
+		case 101 6th
+			if ((GetTickCount() - mUSER[tUserIndex].mTickForAttackSpeed)  560)
+			{
+				return TRUE;
+			}
+			break;
+		case 138 10th
+			if (mUSER[tUserIndex].mNowAttackPacketNum == 1)
+			{
+				if ((GetTickCount() - mUSER[tUserIndex].mTickForAttackSpeed)  420)
+				{
+					return TRUE;
+				}
+			}
+			if (mUSER[tUserIndex].mNowAttackPacketNum == 2)
+			{
+				if ((GetTickCount() - mUSER[tUserIndex].mTickForAttackSpeed)  650)
+				{
+					return TRUE;
+				}
+			}
+			if (mUSER[tUserIndex].mNowAttackPacketNum == 3)
+			{
+				if ((GetTickCount() - mUSER[tUserIndex].mTickForAttackSpeed)  1000)
+				{
+					return TRUE;
+				}
+			}
+			break;
+		}
+		break;
+	}
+	return FALSE;
+}

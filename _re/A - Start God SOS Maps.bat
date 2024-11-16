@@ -1,0 +1,24 @@
+:: SCROLL OF SEEKERS [GOD LVL]
+START ts25zone.exe 210
+START ts25zone.exe 211
+START ts25zone.exe 212
+START ts25zone.exe 213
+START ts25zone.exe 214
+START ts25zone.exe 215
+START ts25zone.exe 216
+START ts25zone.exe 217
+START ts25zone.exe 218
+START ts25zone.exe 219
+START ts25zone.exe 220
+START ts25zone.exe 221
+START ts25zone.exe 222
+START ts25zone.exe 223
+START ts25zone.exe 224
+START ts25zone.exe 225
+START ts25zone.exe 226
+START ts25zone.exe 227
+START ts25zone.exe 228
+START ts25zone.exe 229
+START ts25zone.exe 230
+START ts25zone.exe 231
+START ts25zone.exe 233

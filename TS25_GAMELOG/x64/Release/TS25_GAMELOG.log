@@ -1,0 +1,7 @@
+﻿  cts_mysql.cpp
+  GameLog.cpp
+  S01_Gamelog.cpp
+  S02_MyServer.cpp
+  Kod Üretiliyor...
+C:\Program Files\Microsoft Visual Studio\2022\Community\MSBuild\Microsoft\VC\v160\Microsoft.CppBuild.targets(1363,5): warning MSB8012: TargetPath(D:\Sifu\P01_Common\Server\x64\Release\ts25gamelog.exe), Linker OutputFile özellik değeriyle (D:\Sifu\P01_Common\Server\_re\ts25gamelog.exe) eşleşmiyor. Bu, projenin yanlış oluşturulmasına neden olabilir. Bunu düzeltmek için, $(OutDir), $(TargetName) ve $(TargetExt) özellik değerlerinin %(Link.OutputFile) içinde belirtilen değerle eşleştiğinden emin olun.
+  TS25_GAMELOG.vcxproj -> D:\Sifu\P01_Common\Server\x64\Release\ts25gamelog.exe

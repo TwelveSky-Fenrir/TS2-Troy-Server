@@ -1,0 +1,422 @@
+//W_ULTIMATE_ENCHANT_SEND
+void W_ULTIMATE_ENCHANT_SEND(int tUserIndex)
+{
+	unsigned int tRandom = 0;
+	char* tPacket = &mUSER[tUserIndex].mBUFFER_FOR_RECV[8];
+	if (!mAVATAR_OBJECT[tUserIndex].mCheckValidState)
+	{
+		mUSER[tUserIndex].Quit(__FILE__, __FUNCTION__, __LINE__);
+		return;
+	}
+	if (mUSER[tUserIndex].mMoveZoneResult == 1)
+	{
+		mUSER[tUserIndex].Quit(__FILE__, __FUNCTION__, __LINE__);
+		return;
+	}
+	int tPage1;
+	int tIndex1;
+	int tPage2;
+	int tIndex2;
+	CopyMemory(&tPage1, &tPacket[1], 4);
+	CopyMemory(&tIndex1, &tPacket[5], 4);
+	CopyMemory(&tPage2, &tPacket[9], 4);
+	CopyMemory(&tIndex2, &tPacket[13], 4);
+	if ((tPage1 < 0) || (tPage1 > 1) || (tIndex1 < 0) || (tIndex1 > (MAX_INVENTORY_SLOT_NUM - 1)) || (tPage2 < 0) || (tPage2 > 1) || (tIndex2 < 0) || (tIndex2 > (MAX_INVENTORY_SLOT_NUM - 1)))
+	{
+		mUSER[tUserIndex].Quit(__FILE__, __FUNCTION__, __LINE__);
+		return;
+	}
+
+	ITEM_INFO* tITEM_INFO1;
+	ITEM_INFO* tITEM_INFO2;
+	int tCost;
+	int iValue;
+	int tVisualValue;
+	int tCPCost;
+	int tProbability1;
+	int tProbability2;
+	int tProtectIS = 0;
+
+	if ((tPage1 == 1) || (tPage2 == 1))
+	{
+		if (mUSER[tUserIndex].mAvatarInfo.aExpandInventoryDate < mUTIL.ReturnNowDate())
+		{
+			mUSER[tUserIndex].Quit(__FILE__, __FUNCTION__, __LINE__);
+			return;
+		}
+	}
+	tITEM_INFO1 = mITEM.Search(mUSER[tUserIndex].mAvatarInfo.aInventory[tPage1][tIndex1][0]);
+	if (tITEM_INFO1 == NULL)
+	{
+		mUSER[tUserIndex].Quit(__FILE__, __FUNCTION__, __LINE__);
+		return;
+	}
+	if ((tITEM_INFO1->iSort != 6) && (tITEM_INFO1->iSort != 7) && (tITEM_INFO1->iSort != 8) && (tITEM_INFO1->iSort != 9) && (tITEM_INFO1->iSort != 10) && (tITEM_INFO1->iSort != 11) && (tITEM_INFO1->iSort != 12) && (tITEM_INFO1->iSort != 13) && (tITEM_INFO1->iSort != 14) && (tITEM_INFO1->iSort != 15) && (tITEM_INFO1->iSort != 16) && (tITEM_INFO1->iSort != 17) && (tITEM_INFO1->iSort != 18) && (tITEM_INFO1->iSort != 19) && (tITEM_INFO1->iSort != 20) && (tITEM_INFO1->iSort != 21) && (tITEM_INFO1->iSort != 29) && (tITEM_INFO1->iSort != 31) && (tITEM_INFO1->iSort != 32))
+	{
+		mUSER[tUserIndex].Quit(__FILE__, __FUNCTION__, __LINE__);
+		return;
+	}
+	if (tITEM_INFO1->iType < 5) 
+	{
+		mUSER[tUserIndex].Quit(__FILE__, __FUNCTION__, __LINE__);
+		return;
+	}
+	tITEM_INFO2 = mITEM.Search(mUSER[tUserIndex].mAvatarInfo.aInventory[tPage2][tIndex2][0]);
+	if (tITEM_INFO2 == NULL)
+	{
+		mUSER[tUserIndex].Quit(__FILE__, __FUNCTION__, __LINE__);
+		return;
+	}
+	if (mUSER[tUserIndex].mAvatarInfo.aMoney < tCost)
+	{
+		mUSER[tUserIndex].Quit(__FILE__, __FUNCTION__, __LINE__);
+		return;
+	}
+	switch (mUSER[tUserIndex].mAvatarInfo.aInventory[tPage2][tIndex2][0])
+	{
+	case 2332://[Gear Enchant]
+	case 1831:
+		if ((tITEM_INFO1->iSort != 7) && (tITEM_INFO1->iSort != 8) && (tITEM_INFO1->iSort != 9) && (tITEM_INFO1->iSort != 10) && (tITEM_INFO1->iSort != 11) && (tITEM_INFO1->iSort != 12) && (tITEM_INFO1->iSort != 13) && (tITEM_INFO1->iSort != 14) && (tITEM_INFO1->iSort != 15) && (tITEM_INFO1->iSort != 16) && (tITEM_INFO1->iSort != 17) && (tITEM_INFO1->iSort != 18) && (tITEM_INFO1->iSort != 19) && (tITEM_INFO1->iSort != 20) && (tITEM_INFO1->iSort != 21))
+		{
+			mUSER[tUserIndex].Quit(__FILE__, __FUNCTION__, __LINE__);
+			return;
+		}
+		if (mUTIL.ReturnISValue(mUSER[tUserIndex].mAvatarInfo.aInventory[tPage1][tIndex1][4]) >= 12)
+		{
+			mUSER[tUserIndex].Quit(__FILE__, __FUNCTION__, __LINE__);
+			return;
+		}
+		if (mUSER[tUserIndex].mAvatarInfo.aInventory[tPage2][tIndex2][0] == 2332)
+		{
+			iValue = 1;
+		}
+		if (mUSER[tUserIndex].mAvatarInfo.aInventory[tPage2][tIndex2][0] == 1831)
+		{
+			if (rand() % 100 < 20) iValue = 3;
+			else if (rand() % 100 < 50) iValue = 2;
+			else iValue = 1;
+		}
+		if ((mUTIL.ReturnISValue(mUSER[tUserIndex].mAvatarInfo.aInventory[tPage1][tIndex1][4]) + iValue) >= 12) // Stage 12 Max
+		{
+			iValue = 12 - mUTIL.ReturnISValue(mUSER[tUserIndex].mAvatarInfo.aInventory[tPage1][tIndex1][4]);
+		}
+		tCost = 1000000;
+		tRandom = rand();
+		if ((tRandom % 100) < 40)
+		{
+			mUSER[tUserIndex].mAvatarInfo.aMoney -= tCost;
+			mUSER[tUserIndex].mAvatarInfo.aInventory[tPage1][tIndex1][4] += iValue;
+			mUSER[tUserIndex].mAvatarInfo.aInventory[tPage2][tIndex2][0] = 0;
+			mUSER[tUserIndex].mAvatarInfo.aInventory[tPage2][tIndex2][1] = 0;
+			mUSER[tUserIndex].mAvatarInfo.aInventory[tPage2][tIndex2][2] = 0;
+			mUSER[tUserIndex].mAvatarInfo.aInventory[tPage2][tIndex2][3] = 0;
+			mUSER[tUserIndex].mAvatarInfo.aInventory[tPage2][tIndex2][4] = 0;
+			mUSER[tUserIndex].mAvatarInfo.aInventory[tPage2][tIndex2][5] = 0;
+			mGAMELOG.GL_608_IMPROVE_ITEM(tUserIndex, 1, mUSER[tUserIndex].mAvatarInfo.aInventory[tPage1][tIndex1][0], mUSER[tUserIndex].mAvatarInfo.aInventory[tPage1][tIndex1][3], mUSER[tUserIndex].mAvatarInfo.aInventory[tPage1][tIndex1][4], mUSER[tUserIndex].mAvatarInfo.aInventory[tPage1][tIndex1][5], tCost);
+			mTRANSFER.B_ULTIMATE_ENCHANT_RECV(0, tCost, mUSER[tUserIndex].mAvatarInfo.aInventory[tPage1][tIndex1][4]);
+			mUSER[tUserIndex].Send(TRUE, (char*)&mTRANSFER.mOriginal[0], mTRANSFER.mOriginalSize);
+			return;
+		}
+		else
+		{
+			if ( (tRandom % 100) < 50)
+			{
+				if (mUTIL.ReturnISValue(mUSER[tUserIndex].mAvatarInfo.aInventory[tPage1][tIndex1][4]) == 0)
+				{
+					mUSER[tUserIndex].mAvatarInfo.aInventory[tPage2][tIndex2][0] = 0;
+					mUSER[tUserIndex].mAvatarInfo.aInventory[tPage2][tIndex2][1] = 0;
+					mUSER[tUserIndex].mAvatarInfo.aInventory[tPage2][tIndex2][2] = 0;
+					mUSER[tUserIndex].mAvatarInfo.aInventory[tPage2][tIndex2][3] = 0;
+					mUSER[tUserIndex].mAvatarInfo.aInventory[tPage2][tIndex2][4] = 0;
+					mUSER[tUserIndex].mAvatarInfo.aInventory[tPage2][tIndex2][5] = 0;
+					mGAMELOG.GL_608_IMPROVE_ITEM(tUserIndex, 3, mUSER[tUserIndex].mAvatarInfo.aInventory[tPage1][tIndex1][0], mUSER[tUserIndex].mAvatarInfo.aInventory[tPage1][tIndex1][3], mUSER[tUserIndex].mAvatarInfo.aInventory[tPage1][tIndex1][4], mUSER[tUserIndex].mAvatarInfo.aInventory[tPage1][tIndex1][5], tCost);
+					mTRANSFER.B_ULTIMATE_ENCHANT_RECV(6, tCost, mUSER[tUserIndex].mAvatarInfo.aInventory[tPage1][tIndex1][4]);
+					mUSER[tUserIndex].Send(TRUE, (char*)&mTRANSFER.mOriginal[0], mTRANSFER.mOriginalSize);
+					return;
+				}
+				mUSER[tUserIndex].mAvatarInfo.aInventory[tPage1][tIndex1][4] -= 1;
+				mUSER[tUserIndex].mAvatarInfo.aInventory[tPage2][tIndex2][0] = 0;
+				mUSER[tUserIndex].mAvatarInfo.aInventory[tPage2][tIndex2][1] = 0;
+				mUSER[tUserIndex].mAvatarInfo.aInventory[tPage2][tIndex2][2] = 0;
+				mUSER[tUserIndex].mAvatarInfo.aInventory[tPage2][tIndex2][3] = 0;
+				mUSER[tUserIndex].mAvatarInfo.aInventory[tPage2][tIndex2][4] = 0;
+				mUSER[tUserIndex].mAvatarInfo.aInventory[tPage2][tIndex2][5] = 0;
+				mGAMELOG.GL_608_IMPROVE_ITEM(tUserIndex, 3, mUSER[tUserIndex].mAvatarInfo.aInventory[tPage1][tIndex1][0], mUSER[tUserIndex].mAvatarInfo.aInventory[tPage1][tIndex1][3], mUSER[tUserIndex].mAvatarInfo.aInventory[tPage1][tIndex1][4], mUSER[tUserIndex].mAvatarInfo.aInventory[tPage1][tIndex1][5], tCost);
+				mTRANSFER.B_ULTIMATE_ENCHANT_RECV(2, tCost, mUSER[tUserIndex].mAvatarInfo.aInventory[tPage1][tIndex1][4]);
+				mUSER[tUserIndex].Send(TRUE, (char*)&mTRANSFER.mOriginal[0], mTRANSFER.mOriginalSize);
+				return;
+			}
+			mUSER[tUserIndex].mAvatarInfo.aInventory[tPage2][tIndex2][0] = 0;
+			mUSER[tUserIndex].mAvatarInfo.aInventory[tPage2][tIndex2][1] = 0;
+			mUSER[tUserIndex].mAvatarInfo.aInventory[tPage2][tIndex2][2] = 0;
+			mUSER[tUserIndex].mAvatarInfo.aInventory[tPage2][tIndex2][3] = 0;
+			mUSER[tUserIndex].mAvatarInfo.aInventory[tPage2][tIndex2][4] = 0;
+			mUSER[tUserIndex].mAvatarInfo.aInventory[tPage2][tIndex2][5] = 0;
+			mGAMELOG.GL_608_IMPROVE_ITEM(tUserIndex, 1, mUSER[tUserIndex].mAvatarInfo.aInventory[tPage1][tIndex1][0], mUSER[tUserIndex].mAvatarInfo.aInventory[tPage1][tIndex1][3], mUSER[tUserIndex].mAvatarInfo.aInventory[tPage1][tIndex1][4], mUSER[tUserIndex].mAvatarInfo.aInventory[tPage1][tIndex1][5], tCost);
+			mTRANSFER.B_ULTIMATE_ENCHANT_RECV(6, tCost, mUSER[tUserIndex].mAvatarInfo.aInventory[tPage1][tIndex1][4]);
+			mUSER[tUserIndex].Send(TRUE, (char*)&mTRANSFER.mOriginal[0], mTRANSFER.mOriginalSize);
+			return;
+		}
+
+	case 2373://[Deco Enchant]
+		if (tITEM_INFO1->iSort != 6)
+		{
+			mUSER[tUserIndex].Quit(__FILE__, __FUNCTION__, __LINE__);
+			return;
+		}
+		if (mUTIL.ReturnMemoryValue(mUSER[tUserIndex].mAvatarInfo.aInventory[tPage1][tIndex1][4], 1) == 0)
+		{
+			iValue = rand() % 100 + 1;
+			mUSER[tUserIndex].mAvatarInfo.aInventory[tPage1][tIndex1][4] = mUTIL.SetSocketValue(mUSER[tUserIndex].mAvatarInfo.aInventory[tPage1][tIndex1][4], 1, iValue);
+			mUSER[tUserIndex].mAvatarInfo.aInventory[tPage2][tIndex2][0] = 0;
+			mUSER[tUserIndex].mAvatarInfo.aInventory[tPage2][tIndex2][1] = 0;
+			mUSER[tUserIndex].mAvatarInfo.aInventory[tPage2][tIndex2][2] = 0;
+			mUSER[tUserIndex].mAvatarInfo.aInventory[tPage2][tIndex2][3] = 0;
+			mUSER[tUserIndex].mAvatarInfo.aInventory[tPage2][tIndex2][4] = 0;
+			mUSER[tUserIndex].mAvatarInfo.aInventory[tPage2][tIndex2][5] = 0;
+			mTRANSFER.B_ULTIMATE_ENCHANT_RECV(21, tCost, mUSER[tUserIndex].mAvatarInfo.aInventory[tPage1][tIndex1][4]);
+			mUSER[tUserIndex].Send(TRUE, (char*)&mTRANSFER.mOriginal[0], mTRANSFER.mOriginalSize);
+			mGAMELOG.GL_814_IMPROVE_LEGEND_DECO(tUserIndex, 1, mUSER[tUserIndex].mAvatarInfo.aInventory[tPage1][tIndex1][0], mUSER[tUserIndex].mAvatarInfo.aInventory[tPage1][tIndex1][3], mUSER[tUserIndex].mAvatarInfo.aInventory[tPage1][tIndex1][4],mUSER[tUserIndex].mAvatarInfo.aInventory[tPage1][tIndex1][5]);
+			return;
+		}
+		if (mUTIL.ReturnMemoryValue(mUSER[tUserIndex].mAvatarInfo.aInventory[tPage1][tIndex1][4], 2) == 0)
+		{
+			iValue = rand() % 100 + 1;
+			mUSER[tUserIndex].mAvatarInfo.aInventory[tPage1][tIndex1][4] = mUTIL.SetSocketValue(mUSER[tUserIndex].mAvatarInfo.aInventory[tPage1][tIndex1][4], 2, iValue);
+			mUSER[tUserIndex].mAvatarInfo.aInventory[tPage2][tIndex2][0] = 0;
+			mUSER[tUserIndex].mAvatarInfo.aInventory[tPage2][tIndex2][1] = 0;
+			mUSER[tUserIndex].mAvatarInfo.aInventory[tPage2][tIndex2][2] = 0;
+			mUSER[tUserIndex].mAvatarInfo.aInventory[tPage2][tIndex2][3] = 0;
+			mUSER[tUserIndex].mAvatarInfo.aInventory[tPage2][tIndex2][4] = 0;
+			mUSER[tUserIndex].mAvatarInfo.aInventory[tPage2][tIndex2][5] = 0;
+			mTRANSFER.B_ULTIMATE_ENCHANT_RECV(21, tCost, mUSER[tUserIndex].mAvatarInfo.aInventory[tPage1][tIndex1][4]);
+			mUSER[tUserIndex].Send(TRUE, (char*)&mTRANSFER.mOriginal[0], mTRANSFER.mOriginalSize);
+			mGAMELOG.GL_814_IMPROVE_LEGEND_DECO(tUserIndex, 1, mUSER[tUserIndex].mAvatarInfo.aInventory[tPage1][tIndex1][0], mUSER[tUserIndex].mAvatarInfo.aInventory[tPage1][tIndex1][3], mUSER[tUserIndex].mAvatarInfo.aInventory[tPage1][tIndex1][4], mUSER[tUserIndex].mAvatarInfo.aInventory[tPage1][tIndex1][5]);
+			return;
+		}
+		if (mUTIL.ReturnMemoryValue(mUSER[tUserIndex].mAvatarInfo.aInventory[tPage1][tIndex1][4], 3) == 0)
+		{
+			iValue = rand() % 100 + 1;
+			mUSER[tUserIndex].mAvatarInfo.aInventory[tPage1][tIndex1][4] = mUTIL.SetSocketValue(mUSER[tUserIndex].mAvatarInfo.aInventory[tPage1][tIndex1][4], 3, iValue);
+			mUSER[tUserIndex].mAvatarInfo.aInventory[tPage2][tIndex2][0] = 0;
+			mUSER[tUserIndex].mAvatarInfo.aInventory[tPage2][tIndex2][1] = 0;
+			mUSER[tUserIndex].mAvatarInfo.aInventory[tPage2][tIndex2][2] = 0;
+			mUSER[tUserIndex].mAvatarInfo.aInventory[tPage2][tIndex2][3] = 0;
+			mUSER[tUserIndex].mAvatarInfo.aInventory[tPage2][tIndex2][4] = 0;
+			mUSER[tUserIndex].mAvatarInfo.aInventory[tPage2][tIndex2][5] = 0;
+			mTRANSFER.B_ULTIMATE_ENCHANT_RECV(21, tCost, mUSER[tUserIndex].mAvatarInfo.aInventory[tPage1][tIndex1][4]);
+			mUSER[tUserIndex].Send(TRUE, (char*)&mTRANSFER.mOriginal[0], mTRANSFER.mOriginalSize);
+			mGAMELOG.GL_814_IMPROVE_LEGEND_DECO(tUserIndex, 1, mUSER[tUserIndex].mAvatarInfo.aInventory[tPage1][tIndex1][0], mUSER[tUserIndex].mAvatarInfo.aInventory[tPage1][tIndex1][3], mUSER[tUserIndex].mAvatarInfo.aInventory[tPage1][tIndex1][4], mUSER[tUserIndex].mAvatarInfo.aInventory[tPage1][tIndex1][5]);
+			return;
+		}
+		if (mUTIL.ReturnMemoryValue(mUSER[tUserIndex].mAvatarInfo.aInventory[tPage1][tIndex1][4], 4) == 0)
+		{
+			iValue = rand() % 50 + 1;
+			mUSER[tUserIndex].mAvatarInfo.aInventory[tPage1][tIndex1][4] = mUTIL.SetSocketValue(mUSER[tUserIndex].mAvatarInfo.aInventory[tPage1][tIndex1][4], 4, iValue);
+			mUSER[tUserIndex].mAvatarInfo.aInventory[tPage2][tIndex2][0] = 0;
+			mUSER[tUserIndex].mAvatarInfo.aInventory[tPage2][tIndex2][1] = 0;
+			mUSER[tUserIndex].mAvatarInfo.aInventory[tPage2][tIndex2][2] = 0;
+			mUSER[tUserIndex].mAvatarInfo.aInventory[tPage2][tIndex2][3] = 0;
+			mUSER[tUserIndex].mAvatarInfo.aInventory[tPage2][tIndex2][4] = 0;
+			mUSER[tUserIndex].mAvatarInfo.aInventory[tPage2][tIndex2][5] = 0;
+			mTRANSFER.B_ULTIMATE_ENCHANT_RECV(21, tCost, mUSER[tUserIndex].mAvatarInfo.aInventory[tPage1][tIndex1][4]);
+			mUSER[tUserIndex].Send(TRUE, (char*)&mTRANSFER.mOriginal[0], mTRANSFER.mOriginalSize);
+			mGAMELOG.GL_814_IMPROVE_LEGEND_DECO(tUserIndex, 1, mUSER[tUserIndex].mAvatarInfo.aInventory[tPage1][tIndex1][0], mUSER[tUserIndex].mAvatarInfo.aInventory[tPage1][tIndex1][3], mUSER[tUserIndex].mAvatarInfo.aInventory[tPage1][tIndex1][4], mUSER[tUserIndex].mAvatarInfo.aInventory[tPage1][tIndex1][5]);
+			return;
+		}
+		mUSER[tUserIndex].Quit(__FILE__, __FUNCTION__, __LINE__);
+		return;
+
+	case 2374: // Deco Enchant Delete 
+		if (tITEM_INFO1->iSort != 6)
+		{
+			mUSER[tUserIndex].Quit(__FILE__, __FUNCTION__, __LINE__);
+			return;
+		}
+		tCost = 1000000;
+		if (mUTIL.ReturnMemoryValue(mUSER[tUserIndex].mAvatarInfo.aInventory[tPage1][tIndex1][4], 4) > 0)
+		{
+			mUSER[tUserIndex].mAvatarInfo.aMoney -= tCost;
+			mUSER[tUserIndex].mAvatarInfo.aInventory[tPage1][tIndex1][4] = mUTIL.SetSocketValue(mUSER[tUserIndex].mAvatarInfo.aInventory[tPage1][tIndex1][4], 4, 0);
+			mUSER[tUserIndex].mAvatarInfo.aInventory[tPage2][tIndex2][0] = 0;
+			mUSER[tUserIndex].mAvatarInfo.aInventory[tPage2][tIndex2][1] = 0;
+			mUSER[tUserIndex].mAvatarInfo.aInventory[tPage2][tIndex2][2] = 0;
+			mUSER[tUserIndex].mAvatarInfo.aInventory[tPage2][tIndex2][3] = 0;
+			mUSER[tUserIndex].mAvatarInfo.aInventory[tPage2][tIndex2][4] = 0;
+			mUSER[tUserIndex].mAvatarInfo.aInventory[tPage2][tIndex2][5] = 0;
+			mTRANSFER.B_ULTIMATE_ENCHANT_RECV(12, tCost, mUSER[tUserIndex].mAvatarInfo.aInventory[tPage1][tIndex1][4]);
+			mUSER[tUserIndex].Send(TRUE, (char*)&mTRANSFER.mOriginal[0], mTRANSFER.mOriginalSize);
+			mGAMELOG.GL_814_IMPROVE_LEGEND_DECO(tUserIndex, 2, mUSER[tUserIndex].mAvatarInfo.aInventory[tPage1][tIndex1][0], mUSER[tUserIndex].mAvatarInfo.aInventory[tPage1][tIndex1][3], mUSER[tUserIndex].mAvatarInfo.aInventory[tPage1][tIndex1][4], mUSER[tUserIndex].mAvatarInfo.aInventory[tPage1][tIndex1][5]);
+			return;
+		}
+		if (mUTIL.ReturnMemoryValue(mUSER[tUserIndex].mAvatarInfo.aInventory[tPage1][tIndex1][4], 3) > 0)
+		{
+			mUSER[tUserIndex].mAvatarInfo.aMoney -= tCost;
+			mUSER[tUserIndex].mAvatarInfo.aInventory[tPage1][tIndex1][4] = mUTIL.SetSocketValue(mUSER[tUserIndex].mAvatarInfo.aInventory[tPage1][tIndex1][4], 3, 0);
+			mUSER[tUserIndex].mAvatarInfo.aInventory[tPage2][tIndex2][0] = 0;
+			mUSER[tUserIndex].mAvatarInfo.aInventory[tPage2][tIndex2][1] = 0;
+			mUSER[tUserIndex].mAvatarInfo.aInventory[tPage2][tIndex2][2] = 0;
+			mUSER[tUserIndex].mAvatarInfo.aInventory[tPage2][tIndex2][3] = 0;
+			mUSER[tUserIndex].mAvatarInfo.aInventory[tPage2][tIndex2][4] = 0;
+			mUSER[tUserIndex].mAvatarInfo.aInventory[tPage2][tIndex2][5] = 0;
+			mTRANSFER.B_ULTIMATE_ENCHANT_RECV(12, tCost, mUSER[tUserIndex].mAvatarInfo.aInventory[tPage1][tIndex1][4]);
+			mUSER[tUserIndex].Send(TRUE, (char*)&mTRANSFER.mOriginal[0], mTRANSFER.mOriginalSize);
+			mGAMELOG.GL_814_IMPROVE_LEGEND_DECO(tUserIndex, 2, mUSER[tUserIndex].mAvatarInfo.aInventory[tPage1][tIndex1][0], mUSER[tUserIndex].mAvatarInfo.aInventory[tPage1][tIndex1][3], mUSER[tUserIndex].mAvatarInfo.aInventory[tPage1][tIndex1][4], mUSER[tUserIndex].mAvatarInfo.aInventory[tPage1][tIndex1][5]);
+			return;
+		}
+		if (mUTIL.ReturnMemoryValue(mUSER[tUserIndex].mAvatarInfo.aInventory[tPage1][tIndex1][4], 2) > 0)
+		{
+			mUSER[tUserIndex].mAvatarInfo.aMoney -= tCost;
+			mUSER[tUserIndex].mAvatarInfo.aInventory[tPage1][tIndex1][4] = mUTIL.SetSocketValue(mUSER[tUserIndex].mAvatarInfo.aInventory[tPage1][tIndex1][4], 2, 0);
+			mUSER[tUserIndex].mAvatarInfo.aInventory[tPage2][tIndex2][0] = 0;
+			mUSER[tUserIndex].mAvatarInfo.aInventory[tPage2][tIndex2][1] = 0;
+			mUSER[tUserIndex].mAvatarInfo.aInventory[tPage2][tIndex2][2] = 0;
+			mUSER[tUserIndex].mAvatarInfo.aInventory[tPage2][tIndex2][3] = 0;
+			mUSER[tUserIndex].mAvatarInfo.aInventory[tPage2][tIndex2][4] = 0;
+			mUSER[tUserIndex].mAvatarInfo.aInventory[tPage2][tIndex2][5] = 0;
+			mTRANSFER.B_ULTIMATE_ENCHANT_RECV(12, tCost, mUSER[tUserIndex].mAvatarInfo.aInventory[tPage1][tIndex1][4]);
+			mUSER[tUserIndex].Send(TRUE, (char*)&mTRANSFER.mOriginal[0], mTRANSFER.mOriginalSize);
+			mGAMELOG.GL_814_IMPROVE_LEGEND_DECO(tUserIndex, 2, mUSER[tUserIndex].mAvatarInfo.aInventory[tPage1][tIndex1][0], mUSER[tUserIndex].mAvatarInfo.aInventory[tPage1][tIndex1][3], mUSER[tUserIndex].mAvatarInfo.aInventory[tPage1][tIndex1][4], mUSER[tUserIndex].mAvatarInfo.aInventory[tPage1][tIndex1][5]);
+			return;
+		}
+		if (mUTIL.ReturnMemoryValue(mUSER[tUserIndex].mAvatarInfo.aInventory[tPage1][tIndex1][4], 1) > 0)
+		{
+			mUSER[tUserIndex].mAvatarInfo.aMoney -= tCost;
+			mUSER[tUserIndex].mAvatarInfo.aInventory[tPage1][tIndex1][4] = mUTIL.SetSocketValue(mUSER[tUserIndex].mAvatarInfo.aInventory[tPage1][tIndex1][4], 1, 0);
+			mUSER[tUserIndex].mAvatarInfo.aInventory[tPage2][tIndex2][0] = 0;
+			mUSER[tUserIndex].mAvatarInfo.aInventory[tPage2][tIndex2][1] = 0;
+			mUSER[tUserIndex].mAvatarInfo.aInventory[tPage2][tIndex2][2] = 0;
+			mUSER[tUserIndex].mAvatarInfo.aInventory[tPage2][tIndex2][3] = 0;
+			mUSER[tUserIndex].mAvatarInfo.aInventory[tPage2][tIndex2][4] = 0;
+			mUSER[tUserIndex].mAvatarInfo.aInventory[tPage2][tIndex2][5] = 0;
+			mTRANSFER.B_ULTIMATE_ENCHANT_RECV(12, tCost, mUSER[tUserIndex].mAvatarInfo.aInventory[tPage1][tIndex1][4]);
+			mUSER[tUserIndex].Send(TRUE, (char*)&mTRANSFER.mOriginal[0], mTRANSFER.mOriginalSize);
+			mGAMELOG.GL_814_IMPROVE_LEGEND_DECO(tUserIndex, 2, mUSER[tUserIndex].mAvatarInfo.aInventory[tPage1][tIndex1][0], mUSER[tUserIndex].mAvatarInfo.aInventory[tPage1][tIndex1][3], mUSER[tUserIndex].mAvatarInfo.aInventory[tPage1][tIndex1][4], mUSER[tUserIndex].mAvatarInfo.aInventory[tPage1][tIndex1][5]);
+			return;
+		}
+		mUSER[tUserIndex].Quit(__FILE__, __FUNCTION__, __LINE__);
+		return;
+
+	case 2150: //[ Fahrenheit Jade / Ultimate Pet Enchant ]
+		if (tITEM_INFO1->iSort != 31 && tITEM_INFO1->iSort != 32)
+		{
+			mUSER[tUserIndex].Quit(__FILE__, __FUNCTION__, __LINE__);
+			return;
+		}
+		if (mUTIL.ReturnMemoryValue(mUSER[tUserIndex].mAvatarInfo.aInventory[tPage1][tIndex1][4], 1) == 0)
+		{
+			mUSER[tUserIndex].mAvatarInfo.aInventory[tPage1][tIndex1][4] = mUTIL.SetSocketValue(mUSER[tUserIndex].mAvatarInfo.aInventory[tPage1][tIndex1][4], 1, (rand() % 3 + 1));
+			mUSER[tUserIndex].mAvatarInfo.aInventory[tPage2][tIndex2][0] = 0;
+			mUSER[tUserIndex].mAvatarInfo.aInventory[tPage2][tIndex2][1] = 0;
+			mUSER[tUserIndex].mAvatarInfo.aInventory[tPage2][tIndex2][2] = 0;
+			mUSER[tUserIndex].mAvatarInfo.aInventory[tPage2][tIndex2][3] = 0;
+			mUSER[tUserIndex].mAvatarInfo.aInventory[tPage2][tIndex2][4] = 0;
+			mUSER[tUserIndex].mAvatarInfo.aInventory[tPage2][tIndex2][5] = 0;
+			mTRANSFER.B_ULTIMATE_ENCHANT_RECV(0, tCost, mUSER[tUserIndex].mAvatarInfo.aInventory[tPage1][tIndex1][4]);
+			mUSER[tUserIndex].Send(TRUE, (char*)&mTRANSFER.mOriginal[0], mTRANSFER.mOriginalSize);
+			mGAMELOG.GL_815_IMPROVE_ULTIMATE_PET(tUserIndex, 1, mUSER[tUserIndex].mAvatarInfo.aInventory[tPage1][tIndex1][0], mUSER[tUserIndex].mAvatarInfo.aInventory[tPage1][tIndex1][3], mUSER[tUserIndex].mAvatarInfo.aInventory[tPage1][tIndex1][4], mUSER[tUserIndex].mAvatarInfo.aInventory[tPage1][tIndex1][5]);
+			return;
+		}
+		mUSER[tUserIndex].Quit(__FILE__, __FUNCTION__, __LINE__);
+		return;
+
+	case 1948:
+	case 1949:
+	case 1950:
+	case 1951:
+	case 1952:
+	case 1953:
+	case 1954:
+	case 1955: // [ Attributes Stones for Cape ]
+		if (tITEM_INFO1->iType != 5)
+		{
+			mUSER[tUserIndex].Quit(__FILE__, __FUNCTION__, __LINE__);
+			return;
+		}
+		if (tITEM_INFO1->iSort != 29)
+		{
+			mUSER[tUserIndex].Quit(__FILE__, __FUNCTION__, __LINE__);
+			return;
+		}
+		if ((mUTIL.ReturnMemoryValue(mUSER[tUserIndex].mAvatarInfo.aInventory[tPage1][tIndex1][4], 4) % 10) == 9)
+		{
+			mUSER[tUserIndex].Quit(__FILE__, __FUNCTION__, __LINE__);
+			return;
+		}
+		if (mUSER[tUserIndex].mAvatarInfo.aMoney < 1000000)
+		{
+			mUSER[tUserIndex].Quit(__FILE__, __FUNCTION__, __LINE__);
+			return;
+		}
+		switch (tITEM_INFO2->iIndex) 
+		{
+		case 1948:
+		case 1952:
+			iValue = 20;
+			break;
+		case 1949:
+		case 1953:
+			iValue = 30;
+			break;
+		case 1950:
+		case 1954:
+			iValue = 40;
+			break;
+		case 1951:
+		case 1955:
+			iValue = 50;
+			break;
+		}
+		if (mUTIL.ReturnMemoryValue(mUSER[tUserIndex].mAvatarInfo.aInventory[tPage1][tIndex1][4], 4) == 0)
+		{
+		initialize:
+			mUSER[tUserIndex].mAvatarInfo.aInventory[tPage1][tIndex1][4] = mUTIL.SetSocketValue(mUSER[tUserIndex].mAvatarInfo.aInventory[tPage1][tIndex1][4], 4, iValue);
+			mUSER[tUserIndex].mAvatarInfo.aInventory[tPage2][tIndex2][0] = 0;
+			mUSER[tUserIndex].mAvatarInfo.aInventory[tPage2][tIndex2][1] = 0;
+			mUSER[tUserIndex].mAvatarInfo.aInventory[tPage2][tIndex2][2] = 0;
+			mUSER[tUserIndex].mAvatarInfo.aInventory[tPage2][tIndex2][3] = 0;
+			mUSER[tUserIndex].mAvatarInfo.aInventory[tPage2][tIndex2][4] = 0;
+			mUSER[tUserIndex].mAvatarInfo.aInventory[tPage2][tIndex2][5] = 0;
+			mTRANSFER.B_ULTIMATE_ENCHANT_RECV(33, tCost, mUSER[tUserIndex].mAvatarInfo.aInventory[tPage1][tIndex1][4]);
+			mUSER[tUserIndex].Send(TRUE, (char*)&mTRANSFER.mOriginal[0], mTRANSFER.mOriginalSize);
+			mGAMELOG.GL_814_IMPROVE_LEGEND_DECO(tUserIndex, 2, mUSER[tUserIndex].mAvatarInfo.aInventory[tPage1][tIndex1][0], mUSER[tUserIndex].mAvatarInfo.aInventory[tPage1][tIndex1][3], mUSER[tUserIndex].mAvatarInfo.aInventory[tPage1][tIndex1][4], mUSER[tUserIndex].mAvatarInfo.aInventory[tPage1][tIndex1][5]);
+			return;
+		}
+		switch (mUTIL.ReturnMemoryValue(mUSER[tUserIndex].mAvatarInfo.aInventory[tPage1][tIndex1][4], 4) / 10)
+		{
+		case 2:
+			if (tITEM_INFO2->iIndex != 1948 && tITEM_INFO2->iIndex != 1952)
+				goto initialize;
+			break;
+		case 3:
+			if (tITEM_INFO2->iIndex != 1949 && tITEM_INFO2->iIndex != 1953)
+				goto initialize;
+			break;
+		case 4:
+			if (tITEM_INFO2->iIndex != 1950 && tITEM_INFO2->iIndex != 1954)
+				goto initialize;
+			break;
+		case 5:
+			if (tITEM_INFO2->iIndex != 1951 && tITEM_INFO2->iIndex != 1955)
+				goto initialize;
+			break;
+		}
+		tCost = 1000000;
+		mUSER[tUserIndex].mAvatarInfo.aInventory[tPage1][tIndex1][4] = mUTIL.ChangeMemoryValue(mUSER[tUserIndex].mAvatarInfo.aInventory[tPage1][tIndex1][4], 4, 1);
+		mUSER[tUserIndex].mAvatarInfo.aInventory[tPage2][tIndex2][0] = 0;
+		mUSER[tUserIndex].mAvatarInfo.aInventory[tPage2][tIndex2][1] = 0;
+		mUSER[tUserIndex].mAvatarInfo.aInventory[tPage2][tIndex2][2] = 0;
+		mUSER[tUserIndex].mAvatarInfo.aInventory[tPage2][tIndex2][3] = 0;
+		mUSER[tUserIndex].mAvatarInfo.aInventory[tPage2][tIndex2][4] = 0;
+		mUSER[tUserIndex].mAvatarInfo.aInventory[tPage2][tIndex2][5] = 0;
+		mTRANSFER.B_ULTIMATE_ENCHANT_RECV(31, tCost, mUSER[tUserIndex].mAvatarInfo.aInventory[tPage1][tIndex1][4]);
+		mUSER[tUserIndex].Send(TRUE, (char*)&mTRANSFER.mOriginal[0], mTRANSFER.mOriginalSize);
+		mGAMELOG.GL_814_IMPROVE_LEGEND_DECO(tUserIndex, 2, mUSER[tUserIndex].mAvatarInfo.aInventory[tPage1][tIndex1][0], mUSER[tUserIndex].mAvatarInfo.aInventory[tPage1][tIndex1][3], mUSER[tUserIndex].mAvatarInfo.aInventory[tPage1][tIndex1][4], mUSER[tUserIndex].mAvatarInfo.aInventory[tPage1][tIndex1][5]);
+		return;
+
+	default:
+		mUSER[tUserIndex].Quit(__FILE__, __FUNCTION__, __LINE__);
+		return;
+
+	}
+}

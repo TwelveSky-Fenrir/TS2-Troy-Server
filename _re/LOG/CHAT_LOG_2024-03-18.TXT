@@ -1,0 +1,20 @@
+[19:55:49] ![803]<CL_CHAT_LOG>Username:(Zenith) - Character Name: (Zenith) - Message: (text is not good ...), Type:(W_GENERAL_CHAT_SEND) Zone: [1]
+
+[19:55:58] ![803]<CL_CHAT_LOG>Username:(Zenith) - Character Name: (Zenith) - Message: (wait), Type:(W_GENERAL_CHAT_SEND) Zone: [1]
+
+[20:5:0] ![803]<CL_CHAT_LOG>Username:(Zenith) - Character Name: (Zenith) - Message: (no stackable), Type:(W_GENERAL_CHAT_SEND) Zone: [1]
+
+[20:5:8] ![803]<CL_CHAT_LOG>Username:(Zenith) - Character Name: (Zenith) - Message: (if you can stackable), Type:(W_GENERAL_CHAT_SEND) Zone: [1]
+
+[20:11:3] ![803]<CL_CHAT_LOG>Username:(Zenith) - Character Name: (Zenith) - Message: (ok cool :)), Type:(W_GENERAL_CHAT_SEND) Zone: [1]
+
+[20:11:21] ![803]<CL_CHAT_LOG>Username:(Zenith) - Character Name: (Zenith) - Message: (what about this silver texture?), Type:(W_GENERAL_CHAT_SEND) Zone: [1]
+
+[20:42:36] ![803]<CL_CHAT_LOG>Username:(Zenith) - Character Name: (Zenith) - Message: (nice :)), Type:(W_GENERAL_CHAT_SEND) Zone: [1]
+
+[20:45:32] ![803]<CL_CHAT_LOG>Username:(NOVA) - Character Name: (NOVA) - Message: (ok will do), Type:(W_GENERAL_CHAT_SEND) Zone: [1]
+
+[20:45:44] ![803]<CL_CHAT_LOG>Username:(NOVA) - Character Name: (NOVA) - Message: (%%UpdateCostIfno dont work command?), Type:(W_GENERAL_CHAT_SEND) Zone: [1]
+
+[20:47:43] ![803]<CL_CHAT_LOG>Username:(NOVA) - Character Name: (NOVA) - Message: (%%Clear), Type:(W_GENERAL_CHAT_SEND) Zone: [1]
+

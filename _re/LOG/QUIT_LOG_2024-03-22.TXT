@@ -1,0 +1,16 @@
+[8:18:32] ![MyServer::PROCESS_FOR_NETWORK] : 1 : 127.0.0.1 : C:\Users\Gaming\Desktop\Zenith Source Fiels + Game Client\Source Files\TS25_ZONE\S02_MyServer.cpp : 303
+
+[8:21:27] ![MyServer::PROCESS_FOR_NETWORK] : 1 : 127.0.0.1 : C:\Users\Gaming\Desktop\Zenith Source Fiels + Game Client\Source Files\TS25_ZONE\S02_MyServer.cpp : 303
+
+[8:25:8] ![MyServer::PROCESS_FOR_NETWORK] : 2 : 127.0.0.1 : C:\Users\Gaming\Desktop\Zenith Source Fiels + Game Client\Source Files\TS25_ZONE\S02_MyServer.cpp : 303
+
+[11:49:28] ![MyServer::PROCESS_FOR_NETWORK] : 1 : 127.0.0.1 : C:\Users\Gaming\Desktop\Zenith Source Fiels + Game Client\Source Files\TS25_ZONE\S02_MyServer.cpp : 303
+
+[11:49:39] ![MyServer::PROCESS_FOR_NETWORK] : 1 : 127.0.0.1 : C:\Users\Gaming\Desktop\Zenith Source Fiels + Game Client\Source Files\TS25_ZONE\S02_MyServer.cpp : 303
+
+[11:49:47] ![MyServer::PROCESS_FOR_NETWORK] : 1 : 127.0.0.1 : C:\Users\Gaming\Desktop\Zenith Source Fiels + Game Client\Source Files\TS25_ZONE\S02_MyServer.cpp : 303
+
+[11:50:5] ![MyServer::PROCESS_FOR_NETWORK] : 1 : 127.0.0.1 : C:\Users\Gaming\Desktop\Zenith Source Fiels + Game Client\Source Files\TS25_ZONE\S02_MyServer.cpp : 303
+
+[11:52:48] ![MyServer::PROCESS_FOR_NETWORK] : 1 : 127.0.0.1 : C:\Users\Gaming\Desktop\Zenith Source Fiels + Game Client\Source Files\TS25_ZONE\S02_MyServer.cpp : 303
+

@@ -1,0 +1,52 @@
+﻿  Pch.cpp
+  TimeLog.cpp
+  S07_MyGame01.cpp
+  S07_MyGame02.cpp
+  S07_MyGame03.cpp
+  S07_MyGame04.cpp
+  S07_MyGame05.cpp
+  S07_MyGame06.cpp
+  S07_MyGame07.cpp
+  S07_MyGame08.cpp
+  S08_MyGameSystem.cpp
+  S02_MyServer.cpp
+  S09_MySummonSystem.cpp
+  S05_MyTransfer.cpp
+  S06_MyUpperCom.cpp
+  S03_MyUser.cpp
+  S04_MyWork01.cpp
+  S04_MyWork02.cpp
+  S04_MyWork03.cpp
+  S04_MyWork04.cpp
+  S10_MyWorld.cpp
+  S04_MyWork05.cpp
+  S01_Zone.cpp
+D:\Program Files\Microsoft Visual Studio\2022\Professional\MSBuild\Microsoft\VC\v160\Microsoft.CppBuild.targets(1363,5): warning MSB8012: TargetPath(C:\Users\Gaming\Desktop\Zenith Source Fiels + Game Client\Source Files_12sky2co\Release\ts25zone.exe) does not match the Linker's OutputFile property value (C:\Users\Gaming\Desktop\Zenith Source Fiels + Game Client\Source Files_12sky2co\_re\ts25zone.exe). This may cause your project to build incorrectly. To correct this, please make sure that $(OutDir), $(TargetName) and $(TargetExt) property values match the value specified in %(Link.OutputFile).
+  Microsoft (R) Incremental Linker Version 14.29.30154.0
+  Copyright (C) Microsoft Corporation.  All rights reserved.
+  "/OUT:C:\Users\Gaming\Desktop\Zenith Source Fiels + Game Client\Source Files_12sky2co\/_re/ts25zone.exe" /INCREMENTAL "/ILK:Release\ts25zone.ilk" ../include/zdll.lib ../include/CrashCoreDumper.lib ../include/pthread/lib/x86/pthreadVC2.lib kernel32.lib user32.lib gdi32.lib winspool.lib comdlg32.lib advapi32.lib shell32.lib ole32.lib oleaut32.lib uuid.lib odbc32.lib odbccp32.lib /MANIFEST:NO /DEBUG:FULL "/PDB:C:\Users\Gaming\Desktop\Zenith Source Fiels + Game Client\Source Files_12sky2co\Release\ts25zone.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /DYNAMICBASE /NXCOMPAT "/IMPLIB:C:\Users\Gaming\Desktop\Zenith Source Fiels + Game Client\Source Files_12sky2co\Release\ts25zone.lib" /MACHINE:X86 /SAFESEH:NO Release\ZONE.res 
+  Release\TimeLog.obj 
+  Release\Pch.obj 
+  Release\S07_MyGame01.obj 
+  Release\S07_MyGame02.obj 
+  Release\S07_MyGame03.obj 
+  Release\S07_MyGame04.obj 
+  Release\S07_MyGame05.obj 
+  Release\S07_MyGame06.obj 
+  Release\S07_MyGame07.obj 
+  Release\S07_MyGame08.obj 
+  Release\S08_MyGameSystem.obj 
+  Release\S02_MyServer.obj 
+  Release\S09_MySummonSystem.obj 
+  Release\S05_MyTransfer.obj 
+  Release\S06_MyUpperCom.obj 
+  Release\S03_MyUser.obj 
+  Release\S04_MyWork01.obj 
+  Release\S04_MyWork02.obj 
+  Release\S04_MyWork03.obj 
+  Release\S04_MyWork04.obj 
+  Release\S10_MyWorld.obj 
+  Release\S04_MyWork05.obj 
+  Release\S01_Zone.obj 
+CrashCoreDumper.lib(Coredump.obj) : warning LNK4099: PDB 'CrashCoreDumper.pdb' was not found with 'CrashCoreDumper.lib(Coredump.obj)' or at 'C:\Users\Gaming\Desktop\Zenith Source Fiels + Game Client\Source Files_12sky2co\Release\CrashCoreDumper.pdb'; linking object as if no debug info
+  ZONE.vcxproj -> C:\Users\Gaming\Desktop\Zenith Source Fiels + Game Client\Source Files_12sky2co\Release\ts25zone.exe

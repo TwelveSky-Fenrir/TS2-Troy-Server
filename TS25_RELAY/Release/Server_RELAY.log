@@ -1,0 +1,11 @@
+﻿  Pch.cpp
+  TimeLog.cpp
+  S02_MyServer.cpp
+  S03_MyUser.cpp
+  S04_MyWork01.cpp
+  S04_MyWork02.cpp
+  S05_MyTransfer.cpp
+  S01_Relay.cpp
+D:\Program Files\Microsoft Visual Studio\2022\Professional\MSBuild\Microsoft\VC\v160\Microsoft.CppBuild.targets(1363,5): warning MSB8012: TargetPath(C:\Users\Gaming\Desktop\Zenith Source Fiels + Game Client\Source Files_12sky2co\TS25_RELAY\Release\ts25relay.exe) does not match the Linker's OutputFile property value (C:\Users\Gaming\Desktop\Zenith Source Fiels + Game Client\Source Files_12sky2co\_re\ts25relay.exe). This may cause your project to build incorrectly. To correct this, please make sure that $(OutDir), $(TargetName) and $(TargetExt) property values match the value specified in %(Link.OutputFile).
+CrashCoreDumper.lib(Coredump.obj) : warning LNK4099: PDB 'CrashCoreDumper.pdb' was not found with 'CrashCoreDumper.lib(Coredump.obj)' or at 'C:\Users\Gaming\Desktop\Zenith Source Fiels + Game Client\Source Files_12sky2co\TS25_RELAY\Release\CrashCoreDumper.pdb'; linking object as if no debug info
+  Server_RELAY.vcxproj -> C:\Users\Gaming\Desktop\Zenith Source Fiels + Game Client\Source Files_12sky2co\TS25_RELAY\Release\ts25relay.exe

@@ -1,0 +1,62 @@
+﻿  Pch.cpp
+  TimeLog.cpp
+  S07_MyGame01.cpp
+  S07_MyGame02.cpp
+  S07_MyGame03.cpp
+  S07_MyGame04.cpp
+  S07_MyGame05.cpp
+  S07_MyGame06.cpp
+  S07_MyGame07.cpp
+  S07_MyGame08.cpp
+  S08_MyGameSystem.cpp
+  S02_MyServer.cpp
+  S09_MySummonSystem.cpp
+  S05_MyTransfer.cpp
+  S06_MyUpperCom.cpp
+  S03_MyUser.cpp
+  S04_MyWork01.cpp
+  S04_MyWork02.cpp
+  S04_MyWork03.cpp
+  S04_MyWork04.cpp
+  S10_MyWorld.cpp
+  S04_MyWork05.cpp
+  S01_Zone.cpp
+C:\Program Files\Microsoft Visual Studio\2022\Community\MSBuild\Microsoft\VC\v160\Microsoft.CppBuild.targets(1363,5): warning MSB8012: TargetPath(D:\Sifu\P01_Common\Server\x64\Release\ts25zone.exe), Linker OutputFile özellik değeriyle (D:\Sifu\P01_Common\Server\_re\ts25zone.exe) eşleşmiyor. Bu, projenin yanlış oluşturulmasına neden olabilir. Bunu düzeltmek için, $(OutDir), $(TargetName) ve $(TargetExt) özellik değerlerinin %(Link.OutputFile) içinde belirtilen değerle eşleştiğinden emin olun.
+  Microsoft (R) Incremental Linker Version 14.29.30146.0
+  Copyright (C) Microsoft Corporation.  All rights reserved.
+  "/OUT:D:\Sifu\P01_Common\Server\/_re/ts25zone.exe" /INCREMENTAL "/ILK:x64\Release\ts25zone.ilk" ../include/zdll_x64.lib ../include/CrashCoreDumper_x64.lib ../include/pthread/lib/x64/pthreadVC2.lib kernel32.lib user32.lib gdi32.lib winspool.lib comdlg32.lib advapi32.lib shell32.lib ole32.lib oleaut32.lib uuid.lib odbc32.lib odbccp32.lib /MANIFEST:NO /DEBUG:FULL "/PDB:D:\Sifu\P01_Common\Server\x64\Release\ts25zone.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /DYNAMICBASE /NXCOMPAT "/IMPLIB:D:\Sifu\P01_Common\Server\x64\Release\ts25zone.lib" /MACHINE:X64 /SAFESEH:NO x64\Release\ZONE.res 
+  x64\Release\TimeLog.obj 
+  x64\Release\Pch.obj 
+  x64\Release\S07_MyGame01.obj 
+  x64\Release\S07_MyGame02.obj 
+  x64\Release\S07_MyGame03.obj 
+  x64\Release\S07_MyGame04.obj 
+  x64\Release\S07_MyGame05.obj 
+  x64\Release\S07_MyGame06.obj 
+  x64\Release\S07_MyGame07.obj 
+  x64\Release\S07_MyGame08.obj 
+  x64\Release\S08_MyGameSystem.obj 
+  x64\Release\S02_MyServer.obj 
+  x64\Release\S09_MySummonSystem.obj 
+  x64\Release\S05_MyTransfer.obj 
+  x64\Release\S06_MyUpperCom.obj 
+  x64\Release\S03_MyUser.obj 
+  x64\Release\S04_MyWork01.obj 
+  x64\Release\S04_MyWork02.obj 
+  x64\Release\S04_MyWork03.obj 
+  x64\Release\S04_MyWork04.obj 
+  x64\Release\S10_MyWorld.obj 
+  x64\Release\S04_MyWork05.obj 
+  x64\Release\S01_Zone.obj 
+zdll_x64.lib(uncompr.obj) : warning LNK4099: PDB 'zlibstat.pdb', 'zdll_x64.lib(uncompr.obj)' ile veya 'D:\Sifu\P01_Common\Server\x64\Release\zlibstat.pdb' üzerinde bulunamadı; nesne, hata ayıklama bilgileri yokmuş gibi bağlanıyor
+zdll_x64.lib(inflate.obj) : warning LNK4099: PDB 'zlibstat.pdb', 'zdll_x64.lib(inflate.obj)' ile veya 'D:\Sifu\P01_Common\Server\x64\Release\zlibstat.pdb' üzerinde bulunamadı; nesne, hata ayıklama bilgileri yokmuş gibi bağlanıyor
+zdll_x64.lib(adler32.obj) : warning LNK4099: PDB 'zlibstat.pdb', 'zdll_x64.lib(adler32.obj)' ile veya 'D:\Sifu\P01_Common\Server\x64\Release\zlibstat.pdb' üzerinde bulunamadı; nesne, hata ayıklama bilgileri yokmuş gibi bağlanıyor
+zdll_x64.lib(crc32.obj) : warning LNK4099: PDB 'zlibstat.pdb', 'zdll_x64.lib(crc32.obj)' ile veya 'D:\Sifu\P01_Common\Server\x64\Release\zlibstat.pdb' üzerinde bulunamadı; nesne, hata ayıklama bilgileri yokmuş gibi bağlanıyor
+zdll_x64.lib(zutil.obj) : warning LNK4099: PDB 'zlibstat.pdb', 'zdll_x64.lib(zutil.obj)' ile veya 'D:\Sifu\P01_Common\Server\x64\Release\zlibstat.pdb' üzerinde bulunamadı; nesne, hata ayıklama bilgileri yokmuş gibi bağlanıyor
+zdll_x64.lib(inftrees.obj) : warning LNK4099: PDB 'zlibstat.pdb', 'zdll_x64.lib(inftrees.obj)' ile veya 'D:\Sifu\P01_Common\Server\x64\Release\zlibstat.pdb' üzerinde bulunamadı; nesne, hata ayıklama bilgileri yokmuş gibi bağlanıyor
+zdll_x64.lib(inffast.obj) : warning LNK4099: PDB 'zlibstat.pdb', 'zdll_x64.lib(inffast.obj)' ile veya 'D:\Sifu\P01_Common\Server\x64\Release\zlibstat.pdb' üzerinde bulunamadı; nesne, hata ayıklama bilgileri yokmuş gibi bağlanıyor
+CrashCoreDumper_x64.lib(Coredump.obj) : warning LNK4099: PDB 'CrashCoreDumper.pdb', 'CrashCoreDumper_x64.lib(Coredump.obj)' ile veya 'D:\Sifu\P01_Common\Server\x64\Release\CrashCoreDumper.pdb' üzerinde bulunamadı; nesne, hata ayıklama bilgileri yokmuş gibi bağlanıyor
+LINK : warning LNK4098: defaultlib 'MSVCRT' diğer kitaplıkların kullanımı ile çakışıyor; /NODEFAULTLIB:library kullanın
+LINK : warning LNK4217: 'free' sembolü ('libucrt.lib(free.obj)' içinde tanımlanan), 'zdll_x64.lib(zutil.obj)' tarafından 'zcfree' işlevinde içeri aktarıldı
+LINK : warning LNK4217: 'malloc' sembolü ('libucrt.lib(malloc.obj)' içinde tanımlanan), 'zdll_x64.lib(zutil.obj)' tarafından 'zcalloc' işlevinde içeri aktarıldı
+  ZONE.vcxproj -> D:\Sifu\P01_Common\Server\x64\Release\ts25zone.exe

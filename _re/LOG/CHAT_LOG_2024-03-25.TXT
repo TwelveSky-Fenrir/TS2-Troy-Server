@@ -1,0 +1,2 @@
+[18:50:1] ![803]<CL_CHAT_LOG>Username:([GM]DRAGON) - Character Name: ([GM]DRAGON) - Message: (%%Clear), Type:(W_GENERAL_CHAT_SEND) Zone: [1]
+

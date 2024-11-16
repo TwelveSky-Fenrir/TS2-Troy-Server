@@ -1,0 +1,2 @@
+[18:58:57] ![803]<CL_CHAT_LOG>Username:(SNAKE) - Character Name: (SNAKE) - Message: (start 127), Type:(W_GENERAL_CHAT_SEND) Zone: [126]
+
